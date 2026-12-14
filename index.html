@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Conferences 2027 Map</title>
+    <meta name="claude:search" content="An interactive world map of 40 in-person tech conferences in 2027, from CES and RSAC to ICML in Rio and AI Expo Africa. Filter by topic (AI, cloud, security, web and JavaScript, developer tools, general), month or search, then tap a city pin to see dates, descriptions, official websites and sources. Data gathered from the web with Tavily in December 2026." />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Tech conferences 2027</h1>
+      <p class="sub">40 in-person events with announced dates. Tap a pin or a row for details.</p>
+    </header>
+
+    <section class="controls" aria-label="Filters">
+      <input id="q" type="search" placeholder="Search name, city or country" aria-label="Search conferences" autocomplete="off" />
+      <select id="month" aria-label="Month">
+        <option value="-1">All months</option>
+      </select>
+      <div id="chips" class="chips" role="group" aria-label="Topics"></div>
+    </section>
+
+    <main class="layout">
+      <section class="map-wrap" aria-label="World map of conferences">
+        <svg id="map" role="group" aria-label="World map with a pin for each host city. Drag to pan, scroll or pinch to zoom."></svg>
+        <div class="zoom-btns">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-reset" type="button" aria-label="Show whole world">⟲</button>
+        </div>
+        <div id="tip" class="tip" role="tooltip" hidden></div>
+        <article id="card" class="card" hidden aria-live="polite">
+          <button id="card-close" class="close" type="button" aria-label="Close details">×</button>
+          <h2 id="card-title"></h2>
+          <p id="card-sub" class="card-sub"></p>
+          <ul id="card-list" class="card-list"></ul>
+        </article>
+      </section>
+
+      <aside class="list-wrap" aria-label="Conference list">
+        <p id="count" class="count" aria-live="polite"></p>
+        <ol id="list" class="list"></ol>
+        <div id="empty" class="empty" hidden>
+          <p>No conferences match these filters.</p>
+          <button id="clear" type="button">Clear filters</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      Gathered from the web with Tavily on 12 December 2026. Dates can change, so check each organiser's site before booking.
+      Pins sit at city centres.
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
